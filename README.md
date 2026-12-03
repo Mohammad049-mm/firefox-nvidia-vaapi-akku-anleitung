@@ -61,10 +61,12 @@ chmod +x ~/.local/bin/firefox
 Öffne in Firefox einen neuen Tab, rufe **`about:config`** auf und setze folgende Parameter (falls nicht vorhanden, als *Boolean* neu anlegen):
 
 ### Basis- & VA-API-Einstellungen
-* `media.ffmpeg.vaapi.enabled` = **`true`**
-* `media.hardware-video-decoding.force-enabled` = **`true`** *(umgeht Treiber-Sperrlisten)*
-* `gfx.webrender.all` = **`true`**
-* `widget.dmabuf.force-enabled` = **`true`**
+* `media.ffmpeg.vaapi.enabled` → **`true`**
+* `media.hardware-video-decoding.force-enabled` → **`true`**
+* `widget.dmabuf.force-enabled` → **`true`**
+* `media.rdd.sandbox.enabled` → **`false`**
+* `media.hardware-video-decoding-vulkan.enabled` → **`false`**
+
 
 ### Natives Vulkan Video & Sandbox (für neuere NVIDIA-GPUs / Firefox 153+)
 * `media.hardware-video-decoding-vulkan.enabled` = **`true`**
