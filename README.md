@@ -44,7 +44,7 @@ fi
 
 exec /usr/bin/firefox "$@"
 EOF
-chmod +x ~/.local/bin/firefox
+
 ```
 
 ### Ausführbar machen
