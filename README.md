@@ -33,17 +33,18 @@ nano ~/.local/bin/firefox
 
 Folgenden Inhalt einfügen:
 ```bash
+cat << 'EOF' > ~/.local/bin/firefox
 #!/bin/bash
 
-# Prüft, ob ein Netzteil angeschlossen ist (1 = Netzteil, 0 = Akku)
 if grep -q 1 /sys/class/power_supply/AC*/online 2>/dev/null; then
     export LIBVA_DRIVER_NAME=nvidia
     export NVD_BACKEND=direct
     export MOZ_DISABLE_RDD_SANDBOX=1
-    export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json
 fi
 
 exec /usr/bin/firefox "$@"
+EOF
+chmod +x ~/.local/bin/firefox
 ```
 
 ### Ausführbar machen
