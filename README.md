@@ -40,10 +40,14 @@ if grep -q 1 /sys/class/power_supply/AC*/online 2>/dev/null; then
     export LIBVA_DRIVER_NAME=nvidia
     export NVD_BACKEND=direct
     export MOZ_DISABLE_RDD_SANDBOX=1
+else
+    export LIBVA_DRIVER_NAME=iHD
 fi
 
 exec /usr/bin/firefox "$@"
 EOF
+chmod +x ~/.local/bin/firefox
+
 
 ```
 
