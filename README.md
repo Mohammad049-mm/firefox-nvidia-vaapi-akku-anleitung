@@ -31,7 +31,7 @@ mkdir -p ~/.local/bin
 cat << 'EOF' > ~/.local/bin/firefox
 #!/bin/bash
 
-if grep -q 1 /sys/class/power_supply/AC*/online 2>/dev/null; then
+if grep -q 1 /sys/class/power_supply/A*/online 2>/dev/null; then
     export LIBVA_DRIVER_NAME=nvidia
     export NVD_BACKEND=direct
     export MOZ_DISABLE_RDD_SANDBOX=1
@@ -39,11 +39,11 @@ else
     export LIBVA_DRIVER_NAME=iHD
 fi
 
-exec /usr/bin/firefox "\$@"
+exec /usr/bin/firefox "$@"
 EOF
 
 chmod +x ~/.local/bin/firefox
-```
+
 
 > **Wichtiger Hinweis:** Der Status wird nur beim **Start** von Firefox geprüft. Wird das Ladekabel während einer laufenden Sitzung ein- oder ausgesteckt, muss Firefox einmal komplett beendet (`killall firefox`) und neu gestartet werden.
 
